@@ -1788,9 +1788,9 @@
           "away": {
             "fantraxTeamId": "pd1tq6vhmqn26z7k",
             "name": "Driftless Hockey Club",
-            "fantasyPoints": 163,
+            "fantasyPoints": 162,
             "adjustment": 0,
-            "score": 163
+            "score": 162
           },
           "home": {
             "fantraxTeamId": "erz3cdwtmqn26z7k",
@@ -1800,7 +1800,7 @@
             "score": 158
           },
           "winner": "away",
-          "margin": 5
+          "margin": 4
         },
         {
           "away": {
@@ -1842,9 +1842,9 @@
           "away": {
             "fantraxTeamId": "ygjmdlbumqn26z7l",
             "name": "Alberta Cobra Chickens",
-            "fantasyPoints": 219,
+            "fantasyPoints": 218,
             "adjustment": 0,
-            "score": 219
+            "score": 218
           },
           "home": {
             "fantraxTeamId": "dtr8cpqgmqn26z7k",
@@ -1854,7 +1854,7 @@
             "score": 127
           },
           "winner": "away",
-          "margin": 92
+          "margin": 91
         },
         {
           "away": {
