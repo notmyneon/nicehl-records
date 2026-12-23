@@ -53,12 +53,12 @@ jobs:
           for k in ("scoringSystem","playoffs","scoringPeriods","teamInfo","teams","leagueName","season","leagueId","leagueHistoryId"):
               if k in info:
                   value=info[k]
-                  show(k, value if k in ("scoringSystem","playoffs","leagueName","season","leagueId","leagueHistoryId") else sample(value))
+                  show(k, shape(value) if k in ("teamInfo","teams") else value if k in ("scoringSystem","playoffs","leagueName","season","leagueId","leagueHistoryId") else sample(value))
           scores = get("getMatchupScores",leagueId=league,period=1)
           show("Completed period 1 schema",shape(scores))
           for k,v in scores.items():
               if k.lower() in ("matchups","matchupscores","scores","period","scoringperiod","scoringperiodnumber","leagueid","gametype"):
-                  show(k,sample(v))
+                  show(k,shape(v))
           stands = get("getStandings",leagueId=league)
           show("Standings schema",shape(stands))
           seasons = get("getLeagueSeasons")
