@@ -338,7 +338,9 @@
       select { width: 100%; }
     }
   </style>
-<link rel="stylesheet" href="assets/record-book.css?v=2"></head>
+<link rel="stylesheet" href="assets/record-book.css?v=2">
+  <style>.rb-new-record{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 6px;border-radius:4px;background:#f5c75b;color:#202015;font-size:10px;font-weight:800;line-height:1.25;letter-spacing:.05em;white-space:nowrap}</style>
+</head>
 <body>
   <main class="app">
     <header class="site-header">
@@ -426,15 +428,20 @@
       const status = document.getElementById("status");
 
       try {
-        const [manifestResult, scheduleResult, periodResult] = await Promise.allSettled([
+        const [manifestResult, scheduleResult, periodResult, leagueManifestResult] = await Promise.allSettled([
           fetchJson("./data/stat-seasons.json"),
           fetchJson("./data/nhl-schedule-volume.json"),
-          fetchJson("./data/stat-period-types.json")
+          fetchJson("./data/stat-period-types.json"),
+          fetchJson("./data/seasons.json")
         ]);
 
         app.manifest = manifestResult.status === "fulfilled"
           ? manifestResult.value
           : FALLBACK_MANIFEST;
+
+        app.latestLeagueSeason = leagueManifestResult.status === "fulfilled"
+          ? (leagueManifestResult.value.seasons || []).map(entry => String(entry.id)).sort().reverse()[0]
+          : null;
 
         app.scheduleVolume = scheduleResult.status === "fulfilled"
           ? scheduleResult.value
@@ -805,6 +812,11 @@
         app.weekRows.length.toLocaleString("en-CA");
     }
 
+    function newRecordBadge(season, seasonFilter) {
+      return seasonFilter === "all" && app.latestLeagueSeason && season === app.latestLeagueSeason
+        ? '<b class="rb-new-record" title="Entered the all-time record book in the latest season">NEW</b>' : "";
+    }
+
     function renderRecords() {
       const scope = document.getElementById("scopeSelect").value;
       const categoryId = document.getElementById("statSelect").value;
@@ -856,7 +868,7 @@
               <td><span class="rank-number">${index + 1}</span></td>
               <td class="team-column"><span class="team-name">${escapeHtml(row.teamName)}</span></td>
               <td class="record-value">${formatNumber(row.value)}</td>
-              <td>${escapeHtml(row.seasonLabel)}</td>
+              <td>${escapeHtml(row.seasonLabel)}${newRecordBadge(row.season, seasonFilter)}</td>
             </tr>
           `).join("")
         : `<tr><td colspan="4" class="empty">No season records are available.</td></tr>`;
@@ -961,7 +973,7 @@
                     ? formatNumber(row.adjustedValue, 1)
                     : "—"}
                 </td>
-                <td>${escapeHtml(row.seasonLabel)}</td>
+                <td>${escapeHtml(row.seasonLabel)}${newRecordBadge(row.season, seasonFilter)}</td>
                 <td>${row.scoringPeriod}</td>
                 <td>${stageLabel(row)}</td>
                 <td>${scheduleLabel(row)}</td>
