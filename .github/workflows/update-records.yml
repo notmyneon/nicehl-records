@@ -1,15 +1,19 @@
-name: Update league records (preview)
+name: Update league records
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '37 13 * * *'
 permissions:
   contents: read
 concurrency:
   group: nicehl-records
   cancel-in-progress: false
 jobs:
-  preview:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,14 +25,33 @@ jobs:
         run: |
           python -m py_compile scripts/update_records.py
           python scripts/update_records.py
-          git diff --stat
-          git status --short
-      - name: Save validated preview
-        uses: actions/upload-artifact@v4
+      - name: Commit validated records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seasons.json data/nicehl-2026-27-regular-season.json data/nhl-schedule-volume.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh NiceHL regular-season records"
+            git push origin HEAD:main
+          fi
+      - name: Prepare existing website
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git/' --exclude '.github/' --exclude 'scripts/' --exclude '_site/' ./ _site/
+      - name: Package website for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: records-preview
-          path: |
-            data/seasons.json
-            data/nicehl-2026-27-regular-season.json
-            data/nhl-schedule-volume.json
-          if-no-files-found: error
+          path: _site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated website
+        id: deployment
+        uses: actions/deploy-pages@v4
