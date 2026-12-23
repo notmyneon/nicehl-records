@@ -1,6 +1,12 @@
 name: Update league records
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'assets/**'
+      - '.github/workflows/update-records.yml'
   schedule:
     - cron: '37 13 * * *'
 permissions:
