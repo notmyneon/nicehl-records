@@ -59,9 +59,23 @@ jobs:
           for k,v in scores.items():
               if k.lower() in ("matchups","matchupscores","scores","period","scoringperiod","scoringperiodnumber","leagueid","gametype"):
                   show(k,shape(v))
-          stands = get("getStandings",leagueId=league)
-          show("Standings schema",shape(stands))
-          seasons = get("getLeagueSeasons")
-          show("League seasons",seasons.get("seasons",[]))
+          # The record book derives standings from completed matchup scores.
+          # Validate a known historical tie-break and adjustment before publishing.
+          prior = get("getMatchupScores",leagueId="mlfdcshymd83382n",period=4)
+          targets = {"tl15tkzomd833834","kzoes7axmd833834"}
+          match = [m for m in prior["matchups"] if {m["away"]["teamId"],m["home"]["teamId"]} == targets]
+          if len(match) != 1:
+              raise SystemExit("Historical matchup could not be uniquely matched")
+          for side in ("away","home"):
+              team = match[0][side]
+              show("Historical tie-break "+side, {"teamName":team["teamName"],"score":team["score"],"categoryPoints":sum(c[side]["points"] for c in match[0].get("categories",[]))})
+          show("Season year",info.get("seasonYear"))
+          show("Current team names",[t["name"] for t in info["teamInfo"].values()])
+          show("Matchup schedule shape",shape(info.get("matchups")))
+          try:
+              seasons = get("getLeagueSeasons")
+              show("League seasons",seasons.get("seasons",[]))
+          except SystemExit:
+              print("Optional season discovery unavailable; current season can still be updated.")
           print("API diagnostics complete; no records or website files changed.")
           PY
