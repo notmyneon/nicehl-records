@@ -1,0 +1,34 @@
+name: Update league records (preview)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nicehl-records
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and build current-season records
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
+        run: |
+          python -m py_compile scripts/update_records.py
+          python scripts/update_records.py
+          git diff --stat
+          git status --short
+      - name: Save validated preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: records-preview
+          path: |
+            data/seasons.json
+            data/nicehl-2026-27-regular-season.json
+            data/nhl-schedule-volume.json
+          if-no-files-found: error
