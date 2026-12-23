@@ -338,7 +338,7 @@
       select { width: 100%; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="assets/record-book.css?v=2"></head>
 <body>
   <main class="app">
     <header class="site-header">
@@ -351,9 +351,9 @@
       </div>
 
       <nav class="page-tabs" aria-label="Record book pages">
-        <a class="page-tab" href="index.html">Overall Records</a>
+        <a class="page-tab" href="index.html">League Records</a>
         <a class="page-tab active" href="stats.html" aria-current="page">Statistical Records</a>
-        <a class="page-tab" href="teams.html">Teams</a><a href="leaders.html">Player Leaders</a>
+        <a class="page-tab" href="teams.html">Franchises</a><a href="leaders.html">Player Leaders</a>
       </nav>
     </header>
 
@@ -367,37 +367,32 @@
     </section>
 
     <section class="panel">
-      <div class="panel-header">
+      <div class="panel-header rb-stat-heading">
         <div>
           <span class="section-kicker">Top Performances</span>
           <h2>Top 10 Statistical Records</h2>
         </div>
 
-        <div class="control-group">
-          <label for="scopeSelect">Record Type</label>
-          <select id="scopeSelect">
+        <div class="control-group rb-filter-grid"><div><label for="seasonFilter">Season</label><select id="seasonFilter"></select></div>
+          <div><label for="scopeSelect">Record Type</label><select id="scopeSelect">
             <option value="season">Regular-Season Totals</option>
             <option value="week">Regular-Season Weekly</option>
             <option value="playoffs">Playoff Records</option>
-          </select>
+          </select></div>
 
-          <label for="groupSelect">Group</label>
-          <select id="groupSelect"></select>
+          <div><label for="groupSelect">Group</label><select id="groupSelect"></select></div>
 
-          <label for="statSelect">Stat</label>
-          <select id="statSelect"></select>
+          <div><label for="statSelect">Stat</label><select id="statSelect"></select></div>
 
-          <label for="seasonFilter">Season</label>
-          <select id="seasonFilter"></select>
+          
 
-          <label for="weekModeSelect" id="weekModeLabel">Ranking Method</label>
-          <select id="weekModeSelect">
+          <div class="rb-wide"><label for="weekModeSelect" id="weekModeLabel">Ranking Method</label><select id="weekModeSelect">
             <option value="adjusted" selected>All Weeks — Schedule-Adjusted 7-Day Average</option>
             <option value="all">All Weeks — Actual Totals</option>
             <option value="short">Fewer than 7 Days</option>
             <option value="standard">Exactly 7 Days</option>
             <option value="long">More than 7 Days</option>
-          </select>
+          </select></div>
         </div>
       </div>
 
