@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-07-26",
+  "generated": "2026-12-23",
   "method": {
     "name": "Schedule-adjusted seven-day equivalent",
     "description": "Each fantasy score is multiplied by the season's median NHL game count among exact seven-day NiceHL scoring periods, then divided by the actual number of NHL regular-season games played during that scoring period.",
@@ -24,6 +24,12 @@
         "2025-26"
       ],
       "name": "Shane McDonald NHL as-played schedule CSVs"
+    },
+    {
+      "seasons": [
+        "2026-27"
+      ],
+      "name": "Official NHL schedule API; in-season baseline from completed seven-day periods"
     }
   ],
   "seasons": {
@@ -4563,6 +4569,281 @@
         "2026-04-14": 9,
         "2026-04-15": 6,
         "2026-04-16": 6
+      }
+    },
+    "2026-27": {
+      "normalSevenDayGames": 49,
+      "exactSevenDayPeriodCount": 11,
+      "minimumExactSevenDayGames": 47,
+      "maximumExactSevenDayGames": 54,
+      "periods": {
+        "1": {
+          "period": 1,
+          "dateRange": "(Tue Sep 29, 2026 - Sun Oct 4, 2026)",
+          "startDate": "2026-09-29",
+          "endDate": "2026-10-04",
+          "calendarDays": 6,
+          "activeNhlDays": 6,
+          "inactiveNhlDays": 0,
+          "nhlGames": 39,
+          "dailyGameCounts": {
+            "2026-09-29": 5,
+            "2026-09-30": 3,
+            "2026-10-01": 8,
+            "2026-10-02": 5,
+            "2026-10-03": 13,
+            "2026-10-04": 5
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 1.25641026
+        },
+        "2": {
+          "period": 2,
+          "dateRange": "(Mon Oct 5, 2026 - Sun Oct 11, 2026)",
+          "startDate": "2026-10-05",
+          "endDate": "2026-10-11",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 47,
+          "dailyGameCounts": {
+            "2026-10-05": 4,
+            "2026-10-06": 9,
+            "2026-10-07": 3,
+            "2026-10-08": 10,
+            "2026-10-09": 4,
+            "2026-10-10": 14,
+            "2026-10-11": 3
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 1.04255319
+        },
+        "3": {
+          "period": 3,
+          "dateRange": "(Mon Oct 12, 2026 - Sun Oct 18, 2026)",
+          "startDate": "2026-10-12",
+          "endDate": "2026-10-18",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 50,
+          "dailyGameCounts": {
+            "2026-10-12": 3,
+            "2026-10-13": 16,
+            "2026-10-14": 2,
+            "2026-10-15": 11,
+            "2026-10-16": 2,
+            "2026-10-17": 14,
+            "2026-10-18": 2
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 0.98
+        },
+        "4": {
+          "period": 4,
+          "dateRange": "(Mon Oct 19, 2026 - Sun Oct 25, 2026)",
+          "startDate": "2026-10-19",
+          "endDate": "2026-10-25",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 48,
+          "dailyGameCounts": {
+            "2026-10-19": 4,
+            "2026-10-20": 11,
+            "2026-10-21": 2,
+            "2026-10-22": 12,
+            "2026-10-23": 2,
+            "2026-10-24": 12,
+            "2026-10-25": 5
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 1.02083333
+        },
+        "5": {
+          "period": 5,
+          "dateRange": "(Mon Oct 26, 2026 - Sun Nov 1, 2026)",
+          "startDate": "2026-10-26",
+          "endDate": "2026-11-01",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 47,
+          "dailyGameCounts": {
+            "2026-10-26": 3,
+            "2026-10-27": 11,
+            "2026-10-28": 4,
+            "2026-10-29": 11,
+            "2026-10-30": 3,
+            "2026-10-31": 10,
+            "2026-11-01": 5
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 1.04255319
+        },
+        "6": {
+          "period": 6,
+          "dateRange": "(Mon Nov 2, 2026 - Sun Nov 8, 2026)",
+          "startDate": "2026-11-02",
+          "endDate": "2026-11-08",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 51,
+          "dailyGameCounts": {
+            "2026-11-02": 4,
+            "2026-11-03": 11,
+            "2026-11-04": 4,
+            "2026-11-05": 11,
+            "2026-11-06": 3,
+            "2026-11-07": 12,
+            "2026-11-08": 6
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 0.96078431
+        },
+        "7": {
+          "period": 7,
+          "dateRange": "(Mon Nov 9, 2026 - Sun Nov 15, 2026)",
+          "startDate": "2026-11-09",
+          "endDate": "2026-11-15",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 48,
+          "dailyGameCounts": {
+            "2026-11-09": 3,
+            "2026-11-10": 7,
+            "2026-11-11": 6,
+            "2026-11-12": 11,
+            "2026-11-13": 2,
+            "2026-11-14": 14,
+            "2026-11-15": 5
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 1.02083333
+        },
+        "8": {
+          "period": 8,
+          "dateRange": "(Mon Nov 16, 2026 - Sun Nov 22, 2026)",
+          "startDate": "2026-11-16",
+          "endDate": "2026-11-22",
+          "calendarDays": 7,
+          "activeNhlDays": 6,
+          "inactiveNhlDays": 1,
+          "nhlGames": 47,
+          "dailyGameCounts": {
+            "2026-11-16": 2,
+            "2026-11-17": 11,
+            "2026-11-18": 3,
+            "2026-11-19": 12,
+            "2026-11-20": 0,
+            "2026-11-21": 14,
+            "2026-11-22": 5
+          },
+          "inactiveDates": [
+            "2026-11-20"
+          ],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 1.04255319
+        },
+        "9": {
+          "period": 9,
+          "dateRange": "(Mon Nov 23, 2026 - Sun Nov 29, 2026)",
+          "startDate": "2026-11-23",
+          "endDate": "2026-11-29",
+          "calendarDays": 7,
+          "activeNhlDays": 6,
+          "inactiveNhlDays": 1,
+          "nhlGames": 52,
+          "dailyGameCounts": {
+            "2026-11-23": 7,
+            "2026-11-24": 1,
+            "2026-11-25": 14,
+            "2026-11-26": 0,
+            "2026-11-27": 15,
+            "2026-11-28": 13,
+            "2026-11-29": 2
+          },
+          "inactiveDates": [
+            "2026-11-26"
+          ],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 0.94230769
+        },
+        "10": {
+          "period": 10,
+          "dateRange": "(Mon Nov 30, 2026 - Sun Dec 6, 2026)",
+          "startDate": "2026-11-30",
+          "endDate": "2026-12-06",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 52,
+          "dailyGameCounts": {
+            "2026-11-30": 6,
+            "2026-12-01": 9,
+            "2026-12-02": 3,
+            "2026-12-03": 12,
+            "2026-12-04": 4,
+            "2026-12-05": 12,
+            "2026-12-06": 6
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 0.94230769
+        },
+        "11": {
+          "period": 11,
+          "dateRange": "(Mon Dec 7, 2026 - Sun Dec 13, 2026)",
+          "startDate": "2026-12-07",
+          "endDate": "2026-12-13",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 49,
+          "dailyGameCounts": {
+            "2026-12-07": 4,
+            "2026-12-08": 10,
+            "2026-12-09": 3,
+            "2026-12-10": 11,
+            "2026-12-11": 4,
+            "2026-12-12": 13,
+            "2026-12-13": 4
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 1.0
+        },
+        "12": {
+          "period": 12,
+          "dateRange": "(Mon Dec 14, 2026 - Sun Dec 20, 2026)",
+          "startDate": "2026-12-14",
+          "endDate": "2026-12-20",
+          "calendarDays": 7,
+          "activeNhlDays": 7,
+          "inactiveNhlDays": 0,
+          "nhlGames": 54,
+          "dailyGameCounts": {
+            "2026-12-14": 5,
+            "2026-12-15": 11,
+            "2026-12-16": 4,
+            "2026-12-17": 8,
+            "2026-12-18": 8,
+            "2026-12-19": 9,
+            "2026-12-20": 9
+          },
+          "inactiveDates": [],
+          "normalSevenDayGames": 49,
+          "adjustmentFactor": 0.90740741
+        }
       }
     }
   },

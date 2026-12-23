@@ -1,0 +1,1880 @@
+{
+  "league": {
+    "leagueId": "nkff39cwmqn26z64",
+    "leagueHistoryId": "dh8whnfikbr76sso",
+    "name": "Nice Hockey League",
+    "season": "2026-27",
+    "seasonName": "2026-27 Reg Season",
+    "sport": "NHL",
+    "teamCount": 16,
+    "scoringPeriodCount": 22
+  },
+  "teams": [
+    {
+      "fantraxTeamId": "bkgajq33mqn26z7k",
+      "name": "Steel Valley Fishercats"
+    },
+    {
+      "fantraxTeamId": "c1z6npiwmqn26z7k",
+      "name": "Mt. Pearl Vikings"
+    },
+    {
+      "fantraxTeamId": "c88zi6avmqn26z7k",
+      "name": "Les Rois de Lyon"
+    },
+    {
+      "fantraxTeamId": "cj644ehzmqn26z7k",
+      "name": "Bowness Ice Beavers"
+    },
+    {
+      "fantraxTeamId": "d00cz19hmqn26z7k",
+      "name": "Potomac Poutine"
+    },
+    {
+      "fantraxTeamId": "dtr8cpqgmqn26z7k",
+      "name": "Cantuar Slough Sharks"
+    },
+    {
+      "fantraxTeamId": "dwkgku5nmqn26z7k",
+      "name": "Pacifica Blackwall"
+    },
+    {
+      "fantraxTeamId": "ek501gs9mqn26z7k",
+      "name": "Rockaway Brattwursts"
+    },
+    {
+      "fantraxTeamId": "erz3cdwtmqn26z7k",
+      "name": "Scotty"
+    },
+    {
+      "fantraxTeamId": "gfbq4z0lmqn26z7k",
+      "name": "Synth City Sphynx"
+    },
+    {
+      "fantraxTeamId": "l7mdv8g4mqn26z7k",
+      "name": "High Point Herons"
+    },
+    {
+      "fantraxTeamId": "pd1tq6vhmqn26z7k",
+      "name": "Driftless Hockey Club"
+    },
+    {
+      "fantraxTeamId": "rwupy5momqn26z7k",
+      "name": "Woodland Whistle Pigs"
+    },
+    {
+      "fantraxTeamId": "s4d354ujmqn26z7k",
+      "name": "Southside Hellbats"
+    },
+    {
+      "fantraxTeamId": "s8r6hxgomqn26z7k",
+      "name": "Pennant Pumpjacks"
+    },
+    {
+      "fantraxTeamId": "ygjmdlbumqn26z7l",
+      "name": "Alberta Cobra Chickens"
+    }
+  ],
+  "weeks": [
+    {
+      "scoringPeriod": 1,
+      "dateRange": "(Tue Sep 29, 2026 - Sun Oct 4, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 130,
+            "adjustment": 0,
+            "score": 130
+          },
+          "home": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 119,
+            "adjustment": 0,
+            "score": 119
+          },
+          "winner": "away",
+          "margin": 11
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 90,
+            "adjustment": 0,
+            "score": 90
+          },
+          "home": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 145,
+            "adjustment": 0,
+            "score": 145
+          },
+          "winner": "home",
+          "margin": 55
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 122,
+            "adjustment": 0,
+            "score": 122
+          },
+          "home": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 74,
+            "adjustment": 0,
+            "score": 74
+          },
+          "winner": "away",
+          "margin": 48
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 153,
+            "adjustment": 0,
+            "score": 153
+          },
+          "home": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 169,
+            "adjustment": 0,
+            "score": 169
+          },
+          "winner": "home",
+          "margin": 16
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 140,
+            "adjustment": 0,
+            "score": 140
+          },
+          "home": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 207,
+            "adjustment": 0,
+            "score": 207
+          },
+          "winner": "home",
+          "margin": 67
+        },
+        {
+          "away": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 98,
+            "adjustment": 0,
+            "score": 98
+          },
+          "home": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 165,
+            "adjustment": 0,
+            "score": 165
+          },
+          "winner": "home",
+          "margin": 67
+        },
+        {
+          "away": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 174,
+            "adjustment": 0,
+            "score": 174
+          },
+          "home": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 139,
+            "adjustment": 0,
+            "score": 139
+          },
+          "winner": "away",
+          "margin": 35
+        },
+        {
+          "away": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 108,
+            "adjustment": 0,
+            "score": 108
+          },
+          "home": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 163,
+            "adjustment": 0,
+            "score": 163
+          },
+          "winner": "home",
+          "margin": 55
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 2,
+      "dateRange": "(Mon Oct 5, 2026 - Sun Oct 11, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 113,
+            "adjustment": 0,
+            "score": 113
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 144,
+            "adjustment": 0,
+            "score": 144
+          },
+          "winner": "home",
+          "margin": 31
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 135,
+            "adjustment": 0,
+            "score": 135
+          },
+          "home": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 154,
+            "adjustment": 0,
+            "score": 154
+          },
+          "winner": "home",
+          "margin": 19
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 186,
+            "adjustment": 0,
+            "score": 186
+          },
+          "home": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 187,
+            "adjustment": 0,
+            "score": 187
+          },
+          "winner": "home",
+          "margin": 1
+        },
+        {
+          "away": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 108,
+            "adjustment": 0,
+            "score": 108
+          },
+          "home": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 197,
+            "adjustment": 0,
+            "score": 197
+          },
+          "winner": "home",
+          "margin": 89
+        },
+        {
+          "away": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 148,
+            "adjustment": 0,
+            "score": 148
+          },
+          "home": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 161,
+            "adjustment": 0,
+            "score": 161
+          },
+          "winner": "home",
+          "margin": 13
+        },
+        {
+          "away": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 111,
+            "adjustment": 0,
+            "score": 111
+          },
+          "home": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 205,
+            "adjustment": 0,
+            "score": 205
+          },
+          "winner": "home",
+          "margin": 94
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 189,
+            "adjustment": 0,
+            "score": 189
+          },
+          "home": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 220,
+            "adjustment": 0,
+            "score": 220
+          },
+          "winner": "home",
+          "margin": 31
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 134,
+            "adjustment": 0,
+            "score": 134
+          },
+          "home": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 119,
+            "adjustment": 0,
+            "score": 119
+          },
+          "winner": "away",
+          "margin": 15
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 3,
+      "dateRange": "(Mon Oct 12, 2026 - Sun Oct 18, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 171,
+            "adjustment": 0,
+            "score": 171
+          },
+          "home": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 177,
+            "adjustment": 0,
+            "score": 177
+          },
+          "winner": "home",
+          "margin": 6
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 155,
+            "adjustment": 0,
+            "score": 155
+          },
+          "home": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 204,
+            "adjustment": 0,
+            "score": 204
+          },
+          "winner": "home",
+          "margin": 49
+        },
+        {
+          "away": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 160,
+            "adjustment": 0,
+            "score": 160
+          },
+          "home": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 165,
+            "adjustment": 0,
+            "score": 165
+          },
+          "winner": "home",
+          "margin": 5
+        },
+        {
+          "away": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 134,
+            "adjustment": 0,
+            "score": 134
+          },
+          "home": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 133,
+            "adjustment": 0,
+            "score": 133
+          },
+          "winner": "away",
+          "margin": 1
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 152,
+            "adjustment": 0,
+            "score": 152
+          },
+          "home": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 165,
+            "adjustment": 0,
+            "score": 165
+          },
+          "winner": "home",
+          "margin": 13
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 169,
+            "adjustment": 0,
+            "score": 169
+          },
+          "home": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 207,
+            "adjustment": 0,
+            "score": 207
+          },
+          "winner": "home",
+          "margin": 38
+        },
+        {
+          "away": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 134,
+            "adjustment": 0,
+            "score": 134
+          },
+          "home": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 137,
+            "adjustment": 0,
+            "score": 137
+          },
+          "winner": "home",
+          "margin": 3
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 201,
+            "adjustment": 0,
+            "score": 201
+          },
+          "home": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 148,
+            "adjustment": 0,
+            "score": 148
+          },
+          "winner": "away",
+          "margin": 53
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 4,
+      "dateRange": "(Mon Oct 19, 2026 - Sun Oct 25, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 159,
+            "adjustment": 0,
+            "score": 159
+          },
+          "home": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 136,
+            "adjustment": 0,
+            "score": 136
+          },
+          "winner": "away",
+          "margin": 23
+        },
+        {
+          "away": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 207,
+            "adjustment": 0,
+            "score": 207
+          },
+          "home": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 161,
+            "adjustment": 0,
+            "score": 161
+          },
+          "winner": "away",
+          "margin": 46
+        },
+        {
+          "away": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 191,
+            "adjustment": 0,
+            "score": 191
+          },
+          "home": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 117,
+            "adjustment": 0,
+            "score": 117
+          },
+          "winner": "away",
+          "margin": 74
+        },
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 195,
+            "adjustment": 0,
+            "score": 195
+          },
+          "home": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 176,
+            "adjustment": 0,
+            "score": 176
+          },
+          "winner": "away",
+          "margin": 19
+        },
+        {
+          "away": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 205,
+            "adjustment": 0,
+            "score": 205
+          },
+          "home": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 191,
+            "adjustment": 0,
+            "score": 191
+          },
+          "winner": "away",
+          "margin": 14
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 224,
+            "adjustment": 0,
+            "score": 224
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 157,
+            "adjustment": 0,
+            "score": 157
+          },
+          "winner": "away",
+          "margin": 67
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 142,
+            "adjustment": 0,
+            "score": 142
+          },
+          "home": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 151,
+            "adjustment": 0,
+            "score": 151
+          },
+          "winner": "home",
+          "margin": 9
+        },
+        {
+          "away": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 104,
+            "adjustment": 0,
+            "score": 104
+          },
+          "home": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 159,
+            "adjustment": 0,
+            "score": 159
+          },
+          "winner": "home",
+          "margin": 55
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 5,
+      "dateRange": "(Mon Oct 26, 2026 - Sun Nov 1, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 186,
+            "adjustment": 0,
+            "score": 186
+          },
+          "home": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 186,
+            "adjustment": 1,
+            "score": 187
+          },
+          "winner": "home",
+          "margin": 1
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 141,
+            "adjustment": 0,
+            "score": 141
+          },
+          "home": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 164,
+            "adjustment": 0,
+            "score": 164
+          },
+          "winner": "home",
+          "margin": 23
+        },
+        {
+          "away": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 185,
+            "adjustment": 0,
+            "score": 185
+          },
+          "home": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 198,
+            "adjustment": 0,
+            "score": 198
+          },
+          "winner": "home",
+          "margin": 13
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 198,
+            "adjustment": 0,
+            "score": 198
+          },
+          "home": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 184,
+            "adjustment": 0,
+            "score": 184
+          },
+          "winner": "away",
+          "margin": 14
+        },
+        {
+          "away": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 116,
+            "adjustment": 0,
+            "score": 116
+          },
+          "home": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 200,
+            "adjustment": 0,
+            "score": 200
+          },
+          "winner": "home",
+          "margin": 84
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 177,
+            "adjustment": 0,
+            "score": 177
+          },
+          "home": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 167,
+            "adjustment": 0,
+            "score": 167
+          },
+          "winner": "away",
+          "margin": 10
+        },
+        {
+          "away": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 232,
+            "adjustment": 0,
+            "score": 232
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 158,
+            "adjustment": 0,
+            "score": 158
+          },
+          "winner": "away",
+          "margin": 74
+        },
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 180,
+            "adjustment": 0,
+            "score": 180
+          },
+          "home": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 191,
+            "adjustment": 0,
+            "score": 191
+          },
+          "winner": "home",
+          "margin": 11
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 6,
+      "dateRange": "(Mon Nov 2, 2026 - Sun Nov 8, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 167,
+            "adjustment": 0,
+            "score": 167
+          },
+          "home": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 224,
+            "adjustment": 0,
+            "score": 224
+          },
+          "winner": "home",
+          "margin": 57
+        },
+        {
+          "away": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 180,
+            "adjustment": 0,
+            "score": 180
+          },
+          "home": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 212,
+            "adjustment": 0,
+            "score": 212
+          },
+          "winner": "home",
+          "margin": 32
+        },
+        {
+          "away": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 181,
+            "adjustment": 0,
+            "score": 181
+          },
+          "home": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 165,
+            "adjustment": 0,
+            "score": 165
+          },
+          "winner": "away",
+          "margin": 16
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 174,
+            "adjustment": 0,
+            "score": 174
+          },
+          "home": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 235,
+            "adjustment": 0,
+            "score": 235
+          },
+          "winner": "home",
+          "margin": 61
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 243,
+            "adjustment": 0,
+            "score": 243
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 162,
+            "adjustment": 0,
+            "score": 162
+          },
+          "winner": "away",
+          "margin": 81
+        },
+        {
+          "away": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 187,
+            "adjustment": 0,
+            "score": 187
+          },
+          "home": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 243,
+            "adjustment": 0,
+            "score": 243
+          },
+          "winner": "home",
+          "margin": 56
+        },
+        {
+          "away": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 146,
+            "adjustment": 0,
+            "score": 146
+          },
+          "home": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 126,
+            "adjustment": 0,
+            "score": 126
+          },
+          "winner": "away",
+          "margin": 20
+        },
+        {
+          "away": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 139,
+            "adjustment": 0,
+            "score": 139
+          },
+          "home": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 199,
+            "adjustment": 0,
+            "score": 199
+          },
+          "winner": "home",
+          "margin": 60
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 7,
+      "dateRange": "(Mon Nov 9, 2026 - Sun Nov 15, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 161,
+            "adjustment": 0,
+            "score": 161
+          },
+          "home": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 182,
+            "adjustment": 0,
+            "score": 182
+          },
+          "winner": "home",
+          "margin": 21
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 201,
+            "adjustment": 0,
+            "score": 201
+          },
+          "home": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 168,
+            "adjustment": 0,
+            "score": 168
+          },
+          "winner": "away",
+          "margin": 33
+        },
+        {
+          "away": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 139,
+            "adjustment": 0,
+            "score": 139
+          },
+          "home": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 128,
+            "adjustment": 0,
+            "score": 128
+          },
+          "winner": "away",
+          "margin": 11
+        },
+        {
+          "away": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 169,
+            "adjustment": 0,
+            "score": 169
+          },
+          "home": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 119,
+            "adjustment": 0,
+            "score": 119
+          },
+          "winner": "away",
+          "margin": 50
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 191,
+            "adjustment": 0,
+            "score": 191
+          },
+          "home": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 168,
+            "adjustment": 0,
+            "score": 168
+          },
+          "winner": "away",
+          "margin": 23
+        },
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 169,
+            "adjustment": 0,
+            "score": 169
+          },
+          "home": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 134,
+            "adjustment": 0,
+            "score": 134
+          },
+          "winner": "away",
+          "margin": 35
+        },
+        {
+          "away": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 124,
+            "adjustment": 0,
+            "score": 124
+          },
+          "home": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 106,
+            "adjustment": 0,
+            "score": 106
+          },
+          "winner": "away",
+          "margin": 18
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 144,
+            "adjustment": 0,
+            "score": 144
+          },
+          "home": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 153,
+            "adjustment": 0,
+            "score": 153
+          },
+          "winner": "home",
+          "margin": 9
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 8,
+      "dateRange": "(Mon Nov 16, 2026 - Sun Nov 22, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 275,
+            "adjustment": 0,
+            "score": 275
+          },
+          "home": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 202,
+            "adjustment": 0,
+            "score": 202
+          },
+          "winner": "away",
+          "margin": 73
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 197,
+            "adjustment": 0,
+            "score": 197
+          },
+          "home": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 141,
+            "adjustment": 0,
+            "score": 141
+          },
+          "winner": "away",
+          "margin": 56
+        },
+        {
+          "away": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 172,
+            "adjustment": 1,
+            "score": 173
+          },
+          "home": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 172,
+            "adjustment": 0,
+            "score": 172
+          },
+          "winner": "away",
+          "margin": 1
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 157,
+            "adjustment": 0,
+            "score": 157
+          },
+          "home": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 139,
+            "adjustment": 0,
+            "score": 139
+          },
+          "winner": "away",
+          "margin": 18
+        },
+        {
+          "away": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 159,
+            "adjustment": 0,
+            "score": 159
+          },
+          "home": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 145,
+            "adjustment": 0,
+            "score": 145
+          },
+          "winner": "away",
+          "margin": 14
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 168,
+            "adjustment": 0,
+            "score": 168
+          },
+          "home": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 100,
+            "adjustment": 0,
+            "score": 100
+          },
+          "winner": "away",
+          "margin": 68
+        },
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 155,
+            "adjustment": 0,
+            "score": 155
+          },
+          "home": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 134,
+            "adjustment": 0,
+            "score": 134
+          },
+          "winner": "away",
+          "margin": 21
+        },
+        {
+          "away": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 116,
+            "adjustment": 0,
+            "score": 116
+          },
+          "home": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 158,
+            "adjustment": 0,
+            "score": 158
+          },
+          "winner": "home",
+          "margin": 42
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 9,
+      "dateRange": "(Mon Nov 23, 2026 - Sun Nov 29, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 164,
+            "adjustment": 0,
+            "score": 164
+          },
+          "home": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 148,
+            "adjustment": 0,
+            "score": 148
+          },
+          "winner": "away",
+          "margin": 16
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 147,
+            "adjustment": 0,
+            "score": 147
+          },
+          "home": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 98,
+            "adjustment": 0,
+            "score": 98
+          },
+          "winner": "away",
+          "margin": 49
+        },
+        {
+          "away": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 155,
+            "adjustment": 0,
+            "score": 155
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 131,
+            "adjustment": 0,
+            "score": 131
+          },
+          "winner": "away",
+          "margin": 24
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 162,
+            "adjustment": 0,
+            "score": 162
+          },
+          "home": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 168,
+            "adjustment": 0,
+            "score": 168
+          },
+          "winner": "home",
+          "margin": 6
+        },
+        {
+          "away": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 160,
+            "adjustment": 0,
+            "score": 160
+          },
+          "home": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 152,
+            "adjustment": 0,
+            "score": 152
+          },
+          "winner": "away",
+          "margin": 8
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 102,
+            "adjustment": 0,
+            "score": 102
+          },
+          "home": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 167,
+            "adjustment": 0,
+            "score": 167
+          },
+          "winner": "home",
+          "margin": 65
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 218,
+            "adjustment": 0,
+            "score": 218
+          },
+          "home": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 134,
+            "adjustment": 0,
+            "score": 134
+          },
+          "winner": "away",
+          "margin": 84
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 155,
+            "adjustment": 0,
+            "score": 155
+          },
+          "home": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 127,
+            "adjustment": 0,
+            "score": 127
+          },
+          "winner": "away",
+          "margin": 28
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 10,
+      "dateRange": "(Mon Nov 30, 2026 - Sun Dec 6, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 101,
+            "adjustment": 0,
+            "score": 101
+          },
+          "home": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 199,
+            "adjustment": 0,
+            "score": 199
+          },
+          "winner": "home",
+          "margin": 98
+        },
+        {
+          "away": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 219,
+            "adjustment": 0,
+            "score": 219
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 140,
+            "adjustment": 0,
+            "score": 140
+          },
+          "winner": "away",
+          "margin": 79
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 197,
+            "adjustment": 0,
+            "score": 197
+          },
+          "home": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 130,
+            "adjustment": 0,
+            "score": 130
+          },
+          "winner": "away",
+          "margin": 67
+        },
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 154,
+            "adjustment": 0,
+            "score": 154
+          },
+          "home": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 210,
+            "adjustment": 0,
+            "score": 210
+          },
+          "winner": "home",
+          "margin": 56
+        },
+        {
+          "away": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 230,
+            "adjustment": 0,
+            "score": 230
+          },
+          "home": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 129,
+            "adjustment": 0,
+            "score": 129
+          },
+          "winner": "away",
+          "margin": 101
+        },
+        {
+          "away": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 132,
+            "adjustment": 0,
+            "score": 132
+          },
+          "home": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 117,
+            "adjustment": 0,
+            "score": 117
+          },
+          "winner": "away",
+          "margin": 15
+        },
+        {
+          "away": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 161,
+            "adjustment": 0,
+            "score": 161
+          },
+          "home": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 158,
+            "adjustment": 0,
+            "score": 158
+          },
+          "winner": "away",
+          "margin": 3
+        },
+        {
+          "away": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 250,
+            "adjustment": 0,
+            "score": 250
+          },
+          "home": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 195,
+            "adjustment": 0,
+            "score": 195
+          },
+          "winner": "away",
+          "margin": 55
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 11,
+      "dateRange": "(Mon Dec 7, 2026 - Sun Dec 13, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 192,
+            "adjustment": 0,
+            "score": 192
+          },
+          "home": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 196,
+            "adjustment": 0,
+            "score": 196
+          },
+          "winner": "home",
+          "margin": 4
+        },
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 117,
+            "adjustment": 0,
+            "score": 117
+          },
+          "home": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 201,
+            "adjustment": 0,
+            "score": 201
+          },
+          "winner": "home",
+          "margin": 84
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 144,
+            "adjustment": 0,
+            "score": 144
+          },
+          "home": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 137,
+            "adjustment": 0,
+            "score": 137
+          },
+          "winner": "away",
+          "margin": 7
+        },
+        {
+          "away": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 204,
+            "adjustment": 0,
+            "score": 204
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 116,
+            "adjustment": 0,
+            "score": 116
+          },
+          "winner": "away",
+          "margin": 88
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 191,
+            "adjustment": 0,
+            "score": 191
+          },
+          "home": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 129,
+            "adjustment": 0,
+            "score": 129
+          },
+          "winner": "away",
+          "margin": 62
+        },
+        {
+          "away": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 223,
+            "adjustment": 0,
+            "score": 223
+          },
+          "home": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 117,
+            "adjustment": 0,
+            "score": 117
+          },
+          "winner": "away",
+          "margin": 106
+        },
+        {
+          "away": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 158,
+            "adjustment": 0,
+            "score": 158
+          },
+          "home": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 153,
+            "adjustment": 0,
+            "score": 153
+          },
+          "winner": "away",
+          "margin": 5
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 141,
+            "adjustment": 0,
+            "score": 141
+          },
+          "home": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 170,
+            "adjustment": 0,
+            "score": 170
+          },
+          "winner": "home",
+          "margin": 29
+        }
+      ]
+    },
+    {
+      "scoringPeriod": 12,
+      "dateRange": "(Mon Dec 14, 2026 - Sun Dec 20, 2026)",
+      "matchups": [
+        {
+          "away": {
+            "fantraxTeamId": "s4d354ujmqn26z7k",
+            "name": "Southside Hellbats",
+            "fantasyPoints": 181,
+            "adjustment": 0,
+            "score": 181
+          },
+          "home": {
+            "fantraxTeamId": "l7mdv8g4mqn26z7k",
+            "name": "High Point Herons",
+            "fantasyPoints": 212,
+            "adjustment": 0,
+            "score": 212
+          },
+          "winner": "home",
+          "margin": 31
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ek501gs9mqn26z7k",
+            "name": "Rockaway Brattwursts",
+            "fantasyPoints": 124,
+            "adjustment": 0,
+            "score": 124
+          },
+          "home": {
+            "fantraxTeamId": "c88zi6avmqn26z7k",
+            "name": "Les Rois de Lyon",
+            "fantasyPoints": 160,
+            "adjustment": 0,
+            "score": 160
+          },
+          "winner": "home",
+          "margin": 36
+        },
+        {
+          "away": {
+            "fantraxTeamId": "gfbq4z0lmqn26z7k",
+            "name": "Synth City Sphynx",
+            "fantasyPoints": 230,
+            "adjustment": 0,
+            "score": 230
+          },
+          "home": {
+            "fantraxTeamId": "rwupy5momqn26z7k",
+            "name": "Woodland Whistle Pigs",
+            "fantasyPoints": 190,
+            "adjustment": 0,
+            "score": 190
+          },
+          "winner": "away",
+          "margin": 40
+        },
+        {
+          "away": {
+            "fantraxTeamId": "pd1tq6vhmqn26z7k",
+            "name": "Driftless Hockey Club",
+            "fantasyPoints": 163,
+            "adjustment": 0,
+            "score": 163
+          },
+          "home": {
+            "fantraxTeamId": "erz3cdwtmqn26z7k",
+            "name": "Scotty",
+            "fantasyPoints": 158,
+            "adjustment": 0,
+            "score": 158
+          },
+          "winner": "away",
+          "margin": 5
+        },
+        {
+          "away": {
+            "fantraxTeamId": "s8r6hxgomqn26z7k",
+            "name": "Pennant Pumpjacks",
+            "fantasyPoints": 164,
+            "adjustment": 0,
+            "score": 164
+          },
+          "home": {
+            "fantraxTeamId": "c1z6npiwmqn26z7k",
+            "name": "Mt. Pearl Vikings",
+            "fantasyPoints": 147,
+            "adjustment": 0,
+            "score": 147
+          },
+          "winner": "away",
+          "margin": 17
+        },
+        {
+          "away": {
+            "fantraxTeamId": "bkgajq33mqn26z7k",
+            "name": "Steel Valley Fishercats",
+            "fantasyPoints": 163,
+            "adjustment": 0,
+            "score": 163
+          },
+          "home": {
+            "fantraxTeamId": "cj644ehzmqn26z7k",
+            "name": "Bowness Ice Beavers",
+            "fantasyPoints": 161,
+            "adjustment": 0,
+            "score": 161
+          },
+          "winner": "away",
+          "margin": 2
+        },
+        {
+          "away": {
+            "fantraxTeamId": "ygjmdlbumqn26z7l",
+            "name": "Alberta Cobra Chickens",
+            "fantasyPoints": 219,
+            "adjustment": 0,
+            "score": 219
+          },
+          "home": {
+            "fantraxTeamId": "dtr8cpqgmqn26z7k",
+            "name": "Cantuar Slough Sharks",
+            "fantasyPoints": 127,
+            "adjustment": 0,
+            "score": 127
+          },
+          "winner": "away",
+          "margin": 92
+        },
+        {
+          "away": {
+            "fantraxTeamId": "dwkgku5nmqn26z7k",
+            "name": "Pacifica Blackwall",
+            "fantasyPoints": 167,
+            "adjustment": 0,
+            "score": 167
+          },
+          "home": {
+            "fantraxTeamId": "d00cz19hmqn26z7k",
+            "name": "Potomac Poutine",
+            "fantasyPoints": 169,
+            "adjustment": 0,
+            "score": 169
+          },
+          "winner": "home",
+          "margin": 2
+        }
+      ]
+    }
+  ]
+}
