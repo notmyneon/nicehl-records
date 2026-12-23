@@ -603,6 +603,7 @@
       .versus-mark { transform: rotate(90deg); }
     }
   </style>
+  <link rel="stylesheet" href="assets/record-book.css?v=2">
 </head>
 <body>
   <main class="app">
@@ -619,14 +620,18 @@
         </div>
       </div>
       <nav class="page-tabs" aria-label="Record book pages">
-        <a class="page-tab active" href="index.html" aria-current="page">Overall Records</a>
+        <a class="page-tab active" href="index.html" aria-current="page">League Records</a>
         <a class="page-tab" href="stats.html">Statistical Records</a>
-        <a class="page-tab" href="teams.html">Teams</a><a href="leaders.html">Player Leaders</a>
+        <a class="page-tab" href="teams.html">Franchises</a><a class="page-tab" href="leaders.html">Player Leaders</a>
       </nav>
     </header>
 
     <div id="status" class="status">Loading season files and rebuilding the NiceHL record book…</div>
 
+    <section class="rb-scope" aria-label="Record book scope">
+      <div><h2 id="scopeTitle">League history</h2><p id="scopeDescription">Regular-season results across all recorded seasons.</p></div>
+      <label for="globalSeason">Season <select id="globalSeason" aria-label="Filter all league records by season"><option value="all">All seasons</option></select></label>
+    </section>
     <section class="summary-grid" aria-label="League history summary">
       <article class="summary-card">
         <span>Seasons Loaded</span>
@@ -646,11 +651,19 @@
       <article class="summary-card">
         <span>Scored Weeks</span>
         <strong id="summaryWeeks">—</strong>
-        <small>Across all loaded seasons</small>
+        <small id="weeksScopeLabel">Across all loaded seasons</small>
       </article>
     </section>
 
-    <section class="panel">
+    <h2 class="rb-heading" id="highlightsHeading">Record highlights</h2>
+    <div id="recordHighlights" class="rb-highlights" aria-labelledby="highlightsHeading"></div>
+    <nav class="rb-section-nav" aria-label="League record sections">
+      <button type="button" data-view-button="standings" aria-pressed="true">Standings</button>
+      <button type="button" data-view-button="records" aria-pressed="false">Records &amp; streaks</button>
+      <button type="button" data-view-button="rivalries" aria-pressed="false">Rivalries &amp; tiebreakers</button>
+      <button type="button" data-view-button="history" aria-pressed="false">Franchise history</button>
+    </nav>
+    <section class="panel rb-view" data-view="standings" id="allTimePanel">
       <div class="panel-header">
         <div>
           <span class="section-kicker">Franchise Records</span>
@@ -681,11 +694,11 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel rb-view" data-view="records" id="recordsPanel" hidden>
       <div class="panel-header">
         <div>
           <span class="section-kicker">League Highs and Lows</span>
-          <h2>Top 10 Regular-Season Records</h2>
+          <h2>Top 10 Regular-Season Records</h2><p id="recordScopeNote" class="season-state" aria-live="polite"></p>
         </div>
         <div class="control-group">
           <label for="recordCategorySelect">Record</label>
@@ -725,7 +738,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel rb-view" data-view="records" id="streaksPanel" hidden>
       <div class="panel-header">
         <div>
           <span class="section-kicker">Runs of Form</span>
@@ -758,7 +771,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel rb-view" data-view="standings" id="seasonPanel">
       <div class="panel-header">
         <div>
           <span class="section-kicker">Season Archive</span>
@@ -785,7 +798,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel rb-view" data-view="rivalries" id="headToHeadPanel" hidden>
       <div class="panel-header">
         <div>
           <span class="section-kicker">Rivalry Archive</span>
@@ -814,7 +827,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel rb-view" data-view="rivalries" id="tiebreakerPanel" hidden>
       <div class="panel-header">
         <div>
           <span class="section-kicker">Deadlock Deciders</span>
@@ -843,7 +856,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel rb-view" data-view="rivalries" id="teamVsLeaguePanel" hidden>
       <div class="panel-header">
         <div>
           <span class="section-kicker">Opponent-by-Opponent</span>
@@ -877,7 +890,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel rb-view" data-view="history" id="historyPanel" hidden>
       <div class="panel-header">
         <div>
           <span class="section-kicker">Identity and Results</span>
@@ -925,7 +938,8 @@
       seasonStats: [],
       seasonRanks: new Map(),
       streaks: [],
-      allTimeSort: { key: "wins", direction: "desc" }
+      allTimeSort: { key: "wins", direction: "desc" },
+      allGames: [], scope: "all", view: "standings"
     };
 
     document.addEventListener("DOMContentLoaded", init);
@@ -986,9 +1000,14 @@
         }
 
         buildLeagueData();
-        populateControls();
+        app.allGames = app.games.slice();
+        const scope = document.getElementById("globalSeason");
+        scope.innerHTML = '<option value="all">All seasons</option>' + app.seasons.slice().reverse().map(({ entry }) =>
+          `<option value="${escapeHtml(entry.id)}">${escapeHtml(entry.label || entry.id)}</option>`).join("");
+        const requested = new URLSearchParams(location.search).get("season");
+        if (app.seasons.some(({entry}) => entry.id === requested)) scope.value = requested;
         attachEvents();
-        renderAll();
+        applyScope();
 
         const scheduleMessage = app.scheduleVolume
           ? " Schedule-adjusted averages are active."
@@ -1455,6 +1474,7 @@
     }
 
     function populateControls() {
+      const remembered = Object.fromEntries(["seasonSelect","franchiseSelect","headToHeadA","headToHeadB","teamVsLeagueSelect"].map(id=>[id,document.getElementById(id).value]));
       const seasonSelect = document.getElementById("seasonSelect");
       const franchiseSelect = document.getElementById("franchiseSelect");
       const headToHeadA = document.getElementById("headToHeadA");
@@ -1480,7 +1500,7 @@
       headToHeadB.innerHTML = franchiseOptions;
       teamVsLeagueSelect.innerHTML = franchiseOptions;
 
-      const latestSeason = app.seasons[app.seasons.length - 1]?.entry?.id;
+      const latestSeason = app.scope !== "all" ? app.scope : app.seasons[app.seasons.length - 1]?.entry?.id;
       const latestIds = new Set(
         app.seasonStats
           .filter(item => item.season === latestSeason)
@@ -1496,9 +1516,69 @@
         teamVsLeagueSelect.value = defaults[0].franchiseId;
       }
       if (defaults[1]) headToHeadB.value = defaults[1].franchiseId;
+      for (const [id,value] of Object.entries(remembered)) {
+        const control = document.getElementById(id);
+        if ([...control.options].some(o=>o.value===value)) control.value = value;
+      }
+      if (headToHeadA.value === headToHeadB.value && defaults.length>1) {
+        headToHeadB.value = defaults.find(item=>item.franchiseId!==headToHeadA.value).franchiseId;
+      }
+      seasonSelect.disabled = app.scope !== "all";
+      if (app.scope !== "all") seasonSelect.value = app.scope;
+    }
+
+    function showView(view) {
+      app.view = view;
+      document.querySelectorAll("[data-view-button]").forEach(button =>
+        button.setAttribute("aria-pressed", String(button.dataset.viewButton === view)));
+      document.querySelectorAll(".rb-view").forEach(panel => {
+        panel.hidden = panel.dataset.view !== view || (panel.id === "allTimePanel" && app.scope !== "all");
+      });
+    }
+
+    function applyScope() {
+      app.scope = document.getElementById("globalSeason").value || "all";
+      app.games = app.scope === "all" ? app.allGames.slice() : app.allGames.filter(game=>game.season===app.scope);
+      app.franchiseStats = calculateFranchiseStats(app.games);
+      app.seasonStats = calculateSeasonStats(app.games);
+      app.seasonRanks = calculateSeasonRanks(app.seasonStats);
+      app.streaks = calculateStreaks(app.games);
+      const selected = app.seasons.find(({entry})=>entry.id===app.scope)?.entry;
+      document.getElementById("scopeTitle").textContent = selected ? selected.label+" season" : "League history";
+      document.getElementById("scopeDescription").textContent = selected
+        ? (selected.complete ? "Completed regular season · all records limited to this year." : "Season in progress · completed matchups only.")
+        : "Regular-season results across all recorded seasons.";
+      document.getElementById("weeksScopeLabel").textContent = selected ? "Within selected season" : "Across all loaded seasons";
+      document.getElementById("highlightsHeading").textContent = selected ? "Season highlights" : "All-time highlights";
+      populateControls();
+      renderAll();
+      showView(app.view);
+      const url = new URL(location.href);
+      if (selected) url.searchParams.set("season",app.scope);
+      else url.searchParams.delete("season");
+      history.replaceState(null,"",url);
+    }
+
+    function renderHighlights() {
+      const sides=weeklySides();
+      const highest=maxBy(sides,item=>item.score);
+      const largest=maxBy(sides.filter(item=>item.score>item.opponentScore),item=>item.score-item.opponentScore);
+      const completed=new Set(app.seasons.filter(({entry})=>entry.complete).map(({entry})=>entry.id));
+      const scoring=maxBy(app.seasonStats.filter(item=>app.scope!=="all"||completed.has(item.season)),item=>item.averageFor);
+      const streak=maxBy(app.streaks.filter(item=>item.type==="W"),item=>item.length);
+      const cards=[
+        ["Highest weekly score",highest?formatNumber(highest.score):"—",highest?`${highest.historicalName} · ${highest.season} W${highest.period}`:"No completed matchups"],
+        ["Largest win",largest?"+"+formatNumber(largest.score-largest.opponentScore):"—",largest?`${largest.historicalName} · ${largest.season} W${largest.period}`:"No wins"],
+        ["Best season scoring average",scoring?formatNumber(scoring.averageFor,1):"—",scoring?`${scoring.historicalName} · ${scoring.season}`:"No qualifying season"],
+        ["Longest winning streak",streak?String(streak.length):"—",streak?`${franchiseName(streak.franchiseId)} · ${streakSpan(streak)}`:"No winning streaks"]
+      ];
+      document.getElementById("recordHighlights").innerHTML=cards.map(([label,value,detail])=>
+        `<article class="rb-highlight"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong><small>${escapeHtml(detail)}</small></article>`).join("");
     }
 
     function attachEvents() {
+      document.getElementById("globalSeason").addEventListener("change",applyScope);
+      document.querySelectorAll("[data-view-button]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.viewButton)));
       document.querySelectorAll("[data-sort]").forEach(button => {
         button.addEventListener("click", () => {
           const key = button.dataset.sort;
@@ -1524,6 +1604,7 @@
 
     function renderAll() {
       renderSummary();
+      renderHighlights();
       renderAllTimeStandings();
       renderRecords();
       renderStreaks();
@@ -1535,10 +1616,10 @@
     }
 
     function renderSummary() {
-      const seasonIds = app.seasons.map(({ entry }) => entry.id);
+      const seasonIds = app.seasons.filter(({entry})=>app.scope==="all"||entry.id===app.scope).map(({ entry }) => entry.id);
       const scoredWeeks = new Set(app.games.map(game => `${game.season}-${game.period}`));
 
-      document.getElementById("summarySeasons").textContent = formatNumber(app.seasons.length, 0);
+      document.getElementById("summarySeasons").textContent = formatNumber(seasonIds.length, 0);
       document.getElementById("summaryFranchises").textContent = formatNumber(app.franchiseStats.length, 0);
       document.getElementById("summaryGames").textContent = formatNumber(app.games.length, 0);
       document.getElementById("summaryWeeks").textContent = formatNumber(scoredWeeks.size, 0);
@@ -1666,7 +1747,7 @@
           .map(({ entry }) => String(entry.id))
       );
       const completeSeasonStats = app.seasonStats.filter(
-        item => completedSeasonIds.has(item.season)
+        item => app.scope !== "all" || completedSeasonIds.has(item.season)
       );
 
       const scoreValue = item => recordScore(item, normalized);
@@ -1823,6 +1904,10 @@
       const weekly = weeklyDefinitions[category];
       const season = seasonDefinitions[category];
 
+      const selectedEntry = app.seasons.find(({entry})=>entry.id===app.scope)?.entry;
+      document.getElementById("recordScopeNote").textContent = selectedEntry
+        ? (selectedEntry.complete ? selectedEntry.label+" regular season." : selectedEntry.label+" · in progress, completed matchups only.")
+        : (season ? "All-time single-season records include completed seasons only." : "All recorded regular seasons.");
       if (weekly) {
         weekLengthSelect.disabled = false;
         weekLengthLabelElement.style.opacity = "1";
@@ -2302,7 +2387,7 @@
 
       document.getElementById("historySummary").innerHTML = allTime
         ? `
-          <div class="mini-stat"><span>All-Time Record</span><strong>${allTime.wins}-${allTime.losses}</strong></div>
+          <div class="mini-stat"><span>${app.scope === "all" ? "All-Time Record" : "Season Record"}</span><strong>${allTime.wins}-${allTime.losses}</strong></div>
           <div class="mini-stat"><span>Win Percentage</span><strong>${formatPct(allTime.winPct)}</strong></div>
           <div class="mini-stat"><span>Names Used</span><strong>${names.length}</strong></div>
           <div class="mini-stat"><span>Longest W / L</span><strong>${longestWin?.length || 0} / ${longestLoss?.length || 0}</strong></div>
