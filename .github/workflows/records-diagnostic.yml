@@ -1,0 +1,67 @@
+name: Validate Fantrax records API
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect scoring period and matchup formats
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.parse, urllib.error
+          key = os.environ.get("FANTRAX_API_KEY", "").strip()
+          if not key:
+              raise SystemExit("Missing FANTRAX_API_KEY repository secret")
+          base = "https://www.fantrax.com/fxea/general/"
+          league = "nkff39cwmqn26z64"
+          def get(endpoint, **params):
+              params["apiKey"] = key
+              req = urllib.request.Request(base + endpoint + "?" + urllib.parse.urlencode(params), headers={"User-Agent":"NiceHL Record Book/1.0", "Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      data = json.load(r)
+              except urllib.error.HTTPError as e:
+                  raise SystemExit(f"{endpoint}: HTTP {e.code}") from None
+              except Exception as e:
+                  raise SystemExit(f"{endpoint}: {type(e).__name__}") from None
+              if not isinstance(data, dict) or data.get("error"):
+                  raise SystemExit(f"{endpoint}: unexpected response or API error")
+              return data
+          def show(label, value):
+              print(label + ": " + json.dumps(value, ensure_ascii=False))
+          def shape(v, depth=0):
+              if depth > 4:
+                  return type(v).__name__
+              if isinstance(v, dict):
+                  return {k:shape(x,depth+1) for k,x in list(v.items())[:25]}
+              if isinstance(v, list):
+                  return [shape(v[0],depth+1)] if v else []
+              return type(v).__name__
+          def sample(v):
+              if isinstance(v, list):
+                  return v[:2]
+              if isinstance(v, dict):
+                  return dict(list(v.items())[:2])
+              return v
+          info = get("getLeagueInfo",leagueId=league,excludePlayerInfo="true")
+          show("League fields", list(info))
+          for k in ("scoringSystem","playoffs","scoringPeriods","teamInfo","teams","leagueName","season","leagueId","leagueHistoryId"):
+              if k in info:
+                  value=info[k]
+                  show(k, value if k in ("scoringSystem","playoffs","leagueName","season","leagueId","leagueHistoryId") else sample(value))
+          scores = get("getMatchupScores",leagueId=league,period=1)
+          show("Completed period 1 schema",shape(scores))
+          for k,v in scores.items():
+              if k.lower() in ("matchups","matchupscores","scores","period","scoringperiod","scoringperiodnumber","leagueid","gametype"):
+                  show(k,sample(v))
+          stands = get("getStandings",leagueId=league)
+          show("Standings schema",shape(stands))
+          seasons = get("getLeagueSeasons")
+          show("League seasons",seasons.get("seasons",[]))
+          print("API diagnostics complete; no records or website files changed.")
+          PY
