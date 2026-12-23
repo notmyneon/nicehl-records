@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-07-26",
+  "updated": "2026-12-22",
   "description": "Maps historical NiceHL team names to continuing franchise identities. Regular-season source files remain unchanged.",
   "franchises": [
     {
@@ -141,11 +141,16 @@
     },
     {
       "id": "rotterdam-red-foxes",
-      "currentName": "Rotterdam Red Foxes",
+      "currentName": "High Point Herons",
       "aliases": [
         {
           "name": "Rotterdam Red Foxes",
           "fromSeason": "2019-20",
+          "toSeason": "2025-26"
+        },
+        {
+          "name": "High Point Herons",
+          "fromSeason": "2026-27",
           "toSeason": null
         }
       ]
@@ -163,12 +168,17 @@
     },
     {
       "id": "seminole-road-snakeheads",
-      "currentName": "Seminole Road Snakeheads",
+      "currentName": "Pacifica Blackwall",
       "aliases": [
         {
           "name": "Seminole Road Snakeheads",
           "fromSeason": "2019-20",
           "toSeason": "2021-22"
+        },
+        {
+          "name": "Pacifica Blackwall",
+          "fromSeason": "2026-27",
+          "toSeason": null
         }
       ]
     },
