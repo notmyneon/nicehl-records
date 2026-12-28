@@ -37,7 +37,26 @@ small{letter-spacing:.8px;line-height:1.5;display:block}
 .note,details{font-size:14px;line-height:1.4;font-weight:400}
 footer{margin:12px 0}
 details{color:#cecad5}summary{cursor:pointer}
-@media(prefers-reduced-motion:no-preference){article{animation:rise .32s ease-out}@keyframes rise{from{opacity:.2;transform:translateY(14px)}}}
+#poster{--travel:30%;--exit:-25%;--tilt:9deg}
+#poster.reverse{--travel:-30%;--exit:25%;--tilt:-9deg}
+#poster .leaving{position:absolute;margin:0;pointer-events:none;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #poster{transition:background-color .46s ease}
+ #poster svg{animation:turn .68s cubic-bezier(.2,.8,.25,1)}
+ #poster article:not(.leaving){animation:enter .4s .075s cubic-bezier(.16,.85,.25,1) both}
+ #poster .leaving{visibility:visible;animation:leave .21s ease-in both}
+ #poster article:not(.leaving) b{animation:pop .38s .18s cubic-bezier(.18,.85,.35,1.23) both;transform-origin:left center}
+ #poster article:not(.leaving) .row{animation:reveal .3s .19s ease-out both}
+ #poster article .row:nth-of-type(3){animation-delay:.23s}
+ #poster article .row:nth-of-type(4){animation-delay:.27s}
+ #poster article .row:nth-of-type(5){animation-delay:.31s}
+ #poster article .row:nth-of-type(6){animation-delay:.35s}
+ @keyframes enter{from{opacity:0;transform:translateX(var(--travel)) scale(.96)}}
+ @keyframes leave{to{opacity:0;transform:translateX(var(--exit)) scale(.94)}}
+ @keyframes turn{from{opacity:.2;transform:scale(1.22) rotate(var(--tilt))}}
+ @keyframes pop{from{opacity:0;transform:scale(.78)}}
+ @keyframes reveal{from{opacity:0;transform:translateY(12px)}}
+}
 @media(max-height:740px){#poster{min-height:430px;padding-block:16px}article{margin:18px 0}.identity{margin-top:10px}.row{padding:7px 0}}
 [hidden]{display:none!important}
 main.picking{width:min(940px,96vw);padding:22px 9px}
@@ -234,17 +253,38 @@ function build(){
  add('2026 • NiceHL','Year in review',row(team?'Record':'Matchups',team?rec(gs):count)+row('Points scored',fmt(sum(gs,'score')))+row('Highest score',peak.score)+row('Longest streak',longest.length+' wins')+note('Copy a link to this recap or choose All teams to start another.'))
  render()
 }
-function render(){
+function render(direction=0){
+ // Keep the previous content outside the layout while the next slide enters.
+ let outgoing
+ if(direction && window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches){
+  const current=poster.querySelector('article:not(.leaving)')
+  outgoing=current.cloneNode(true)
+  outgoing.className='leaving'
+  outgoing.setAttribute('aria-hidden','true')
+  outgoing.style.cssText='top:'+current.offsetTop+'px;left:'+current.offsetLeft+'px;width:'+current.offsetWidth+'px'
+ }
+ poster.classList.toggle('reverse',direction<0)
  const c=cards[index], [bg,ink,pop]=palette[index%4]
  poster.style.cssText='--bg:'+bg+';--ink:'+ink+';--pop:'+pop
  const logo=logos[select.value]||'assets/nicehl-logo.png'
  const rings=Array.from({length:22},(_,j)=>'<ellipse cx="502" cy="350" rx="'+(100+j*9)+'" ry="'+(195+j*14)+'" transform="rotate('+(index%2?32:-32)+' 502 350)"/>').join('')
  poster.innerHTML='<svg viewBox="0 0 500 680" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">'+rings+'</svg><div><div id="progress">'+cards.map((_,i)=>'<i class="'+(i<=index?'on':'')+'"></i>').join('')+'</div><div class="line">NiceHL / Wrapped <span>'+String(index+1).padStart(2,'0')+' / '+cards.length+'</span></div><div class="identity"><img alt="" src="'+esc(logo)+'">'+esc(select.value||'League recap')+'</div></div><article><div class="tag">'+esc(c.tag)+'</div>'+(c.title?'<h2>'+esc(c.title)+'</h2>':'')+c.html+'</article><small>'+scope+'</small>'
+ if(outgoing){
+  outgoing.addEventListener('animationend',e=>{if(e.target===outgoing)outgoing.remove()})
+  poster.append(outgoing)
+  setTimeout(()=>outgoing.remove(),350)
+ }
  poster.querySelector('img').onerror=e=>e.target.hidden=true
  $('back').disabled=!index
  $('next').textContent=index===cards.length-1?'Replay ↻':index?'Next →':'Start →'
 }
-function step(n){if(cards.length){index=Math.max(0,index+n)%cards.length;render()}}
+function step(n){
+ if(!cards.length)return
+ const target=Math.max(0,index+n)%cards.length
+ if(target===index)return
+ index=target
+ render(n)
+}
 $('next').onclick=()=>step(1)
 $('back').onclick=()=>step(-1)
 select.onchange=()=>navigate(select.value)
