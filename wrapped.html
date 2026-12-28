@@ -39,14 +39,40 @@ footer{margin:12px 0}
 details{color:#cecad5}summary{cursor:pointer}
 @media(prefers-reduced-motion:no-preference){article{animation:rise .32s ease-out}@keyframes rise{from{opacity:.2;transform:translateY(14px)}}}
 @media(max-height:740px){#poster{min-height:430px;padding-block:16px}article{margin:18px 0}.identity{margin-top:10px}.row{padding:7px 0}}
+[hidden]{display:none!important}
+main.picking{width:min(940px,96vw);padding:22px 9px}
+#picker{text-align:center}
+#picker h1{font-size:clamp(33px,7vw,70px);color:#ffe279;margin:12px 0}
+#picker p{font-size:17px;margin:12px 0 22px}
+#clubs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#clubs button{border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 6px;background:linear-gradient(145deg,#302838,#191922);line-height:1.2}
+#clubs button:hover,#clubs button:focus-visible{background:#701d3d;border-color:#ffe279}
+#clubs img{width:66px;height:66px}
+#clubs button span{min-height:2.4em;display:grid;place-items:center}
+#clubs .archive{flex-direction:row;grid-column:1/-1;padding:10px;background:transparent;border-style:dashed}
+#clubs .archive img{width:32px;height:32px}
+#clubs .archive span{min-height:0}
+#league{background:#ffe279;color:#241320;margin:18px 0}
+.picking header{justify-content:center}
+.picking header a{margin-right:auto}
+.picking header select{display:none}
+#change{padding:9px 12px;font-size:13px}
+header select{max-width:46%;padding:10px}
+@media(max-width:680px){#clubs{grid-template-columns:repeat(2,1fr);gap:7px}#clubs button{padding:10px 5px;font-size:14px}#clubs img{width:50px;height:50px}header select{max-width:37%}header{gap:4px}}
 </style>
-<main>
-<header><a href="index.html">← Records</a><select id="team" aria-label="Pick your franchise" disabled><option>League recap</option></select></header>
-<section id="poster" aria-live="polite">Loading both seasons…</section>
-<footer><button id="back" disabled>← Back</button><button id="next" disabled>Start →</button><button id="copy" disabled>Copy link</button></footer>
+<main id="main">
+<header><a href="index.html">← Records</a><button id="change" hidden>All teams</button><select id="team" aria-label="Pick your franchise" disabled><option>League recap</option></select></header>
+<section id="picker" hidden>
+<small>Nice Hockey League</small><h1>2026 Wrapped</h1>
+<p>Choose your team to see your year in review.</p>
+<div id="clubs"></div>
+<button id="league">See the league recap →</button>
+</section>
+<div id="story"><section id="poster" aria-live="polite">Loading both seasons…</section>
+<footer><button id="back" disabled>← Back</button><button id="next" disabled>Start →</button><button id="copy" disabled>Copy link</button></footer></div>
 <details><summary>What counts in Wrapped?</summary>
 Only completed regular-season periods entirely inside 2026 count. Weeks spanning New Year’s Day are excluded. Scores include matchup adjustments. Records show wins, losses and ties. Franchise names follow the Record Book. Maplewood and Pacifica have separate records. Rankings compare teams with the same number of matchups. Ties count as half a win. Streaks count consecutive matchups within each season. Where highlights tie, the earliest is shown.
-<br><br>Player totals use weekly fantasy points for players on the roster at export, including bench production. They can differ from starting-lineup scores. The 2025–26 archive has no weekly player breakdown.</details>
+<br><br>Player totals use weekly fantasy points for players on the roster at export, including bench production. They can differ from starting-lineup scores. The scoring slide identifies the weeks available for each team.</details>
 </main>
 <script>
 const $=id=>document.getElementById(id), poster=$('poster'), select=$('team')
@@ -74,18 +100,24 @@ function period(w){
  return {start:dates[0].split(',')[0],end:dates[1].split(',')[0],time:Date.parse(dates[1]+' UTC')}
 }
 async function init(){
- const [history,old,latest,rich]=await Promise.all([get('data/franchises.json'),get(file('2025-26')),get(file('2026-27')).catch(()=>null),get('../nicehl-power-rankings/'+file('2026-27')).catch(()=>null)])
+ const [history,old,latest,rich,winter]=await Promise.all([get('data/franchises.json'),get(file('2025-26')),get(file('2026-27')).catch(()=>null),...['2026-27','2025-26'].map(id=>get('../nicehl-power-rankings/'+file(id)).catch(()=>null))])
  const byName=new Map()
  for(const f of history.franchises)for(const a of [...f.aliases,{name:f.currentName}])byName.set(a.name,f.currentName)
  const name=s=>byName.get(s)||s
  const periods=new Map()
+ const winterRows=new Map()
+ if(winter?.league?.season==='2025-26')for(const w of winter.weeks||[]){
+  if(w.players?.length&&w.complete!==false)winterRows.set(Number(w.scoringPeriod),w.players)
+ }
  for(const season of [old,rich,latest].filter(Boolean)){
   for(const t of season.teams)if(t.logoUrl)logos[name(t.name)]=t.logoUrl
   for(const w of season.weeks){
    const range=period(w)
    if(!range)continue
    const prev=periods.get(range.time)
-   periods.set(range.time,{...range,season:season.league.season,matches:w.matchups,players:w.players?.length?w.players:prev?.players||[],early:!!w.manuallyIncludedBeforeMidnight})
+   const extra=season.league.season==='2025-26'&&winterRows.get(Number(w.scoringPeriod))
+   const rows=extra|| (w.players?.length?w.players:prev?.players||[])
+   periods.set(range.time,{...range,season:season.league.season,matches:w.matchups,players:rows.map(p=>({...p,fantasyTeamName:name(p.fantasyTeamName)})),early:!!w.manuallyIncludedBeforeMidnight})
   }
  }
  weeks=[...periods.values()].sort((a,b)=>a.time-b.time)
@@ -98,11 +130,50 @@ async function init(){
   return {team,gs,total:sum(gs,'score'),rate:gs.reduce((v,g)=>v+(1+Math.sign(g.diff))/2,0)/gs.length}
  })
  select.replaceChildren(new Option('League recap',''),...teams.map(t=>new Option(t.team,t.team)))
- select.value=new URLSearchParams(location.search).get('team')||''
- if(select.selectedIndex<0)select.selectedIndex=0
  select.disabled=$('next').disabled=$('copy').disabled=false
- build()
+ for(const t of [...teams].sort((a,b)=>Number(active(b))-Number(active(a)))){
+  const button=document.createElement('button')
+  if(!active(t))button.className='archive'
+  if(logos[t.team]){
+   const img=document.createElement('img')
+   img.alt=''
+   img.onerror=()=>img.hidden=true
+   img.src=logos[t.team]
+   button.append(img)
+  }
+  const label=document.createElement('span')
+  label.textContent=t.team+(active(t)?'':' • Winter only')
+  button.append(label)
+  button.onclick=()=>navigate(t.team)
+  $('clubs').append(button)
+ }
+ route()
 }
+function active(t){return t.gs.some(g=>g.season==='2026-27')}
+function route(){
+ const q=new URLSearchParams(location.search)
+ const team=q.get('team')
+ const picking=!teams.some(t=>t.team===team)&&q.get('view')!=='league'
+ $('main').classList.toggle('picking',picking)
+ $('picker').hidden=!picking
+ $('change').hidden=picking
+ $('story').hidden=picking
+ select.value=picking?'':team||''
+ if(!picking)build()
+ window.scrollTo(0,0)
+}
+function navigate(team){
+ const url=new URL(location.href)
+ url.searchParams.delete('team')
+ url.searchParams.delete('view')
+ if(team)url.searchParams.set('team',team)
+ else if(team==='')url.searchParams.set('view','league')
+ window.history.pushState(null,'',url)
+ route()
+}
+window.onpopstate=route
+$('league').onclick=()=>navigate('')
+$('change').onclick=()=>navigate(null)
 function build(){
  index=0
  cards=[]
@@ -142,18 +213,25 @@ function build(){
   }
  }
  if(longest.length)add('Longest win streak','On a roll',number(longest.length+' W')+'<p>'+esc(longest[0].team)+'</p>'+note('Week endings • '+longest[0].date+' to '+longest.at(-1).date)+row('Combined margin','+'+fmt(sum(longest,'diff'))))
- const fall=covered.filter(w=>w.season==='2026-27'&&w.players.length)
- if(fall.length){
-  const players=new Map()
-  for(const w of fall)for(const p of w.players){
+ const players=new Map(),scored=[]
+ for(const w of covered){
+  const seen=new Set()
+  for(const p of w.players){
    if((team&&team!==p.fantasyTeamName)||!Number.isFinite(p.fantasyPoints))continue
    const id=p.playerId||p.name
+   if(!id||seen.has(id))continue
+   seen.add(id)
    players.set(id,{team:p.name,total:(players.get(id)?.total||0)+p.fantasyPoints})
   }
-  if(players.size)add(range(fall)+' • Fantasy points','Fall scoring leaders',board([...players.values()],p=>p.total,p=>fmt(p.total))+note('Roster at export • Includes bench points. Weekly player data starts in September.'))
+  if(seen.size)scored.push(w)
+ }
+ if(players.size){
+  const full=scored.length===weeks.length
+  const title=full?'2026 scoring leaders':scored.every(w=>w.season==='2026-27')?'Fall scoring leaders':scored.every(w=>w.season==='2025-26')?'Winter scoring leaders':'Scoring leaders'
+  add(range(scored)+' • Fantasy points',title,board([...players.values()],p=>p.total,p=>fmt(p.total))+note(scored.length+' of '+weeks.length+' weeks • Rosters at export, including bench points.'))
  }
  const peak=best(gs,g=>g.score)
- add('2026 • NiceHL','Year in review',row(team?'Record':'Matchups',team?rec(gs):count)+row('Points scored',fmt(sum(gs,'score')))+row('Highest score',peak.score)+row('Longest streak',longest.length+' wins')+note('Copy a link to this recap or pick another franchise above.'))
+ add('2026 • NiceHL','Year in review',row(team?'Record':'Matchups',team?rec(gs):count)+row('Points scored',fmt(sum(gs,'score')))+row('Highest score',peak.score)+row('Longest streak',longest.length+' wins')+note('Copy a link to this recap or choose All teams to start another.'))
  render()
 }
 function render(){
@@ -169,18 +247,12 @@ function render(){
 function step(n){if(cards.length){index=Math.max(0,index+n)%cards.length;render()}}
 $('next').onclick=()=>step(1)
 $('back').onclick=()=>step(-1)
-select.onchange=()=>{
- const url=new URL(location.href)
- if(select.value)url.searchParams.set('team',select.value)
- else url.searchParams.delete('team')
- history.replaceState(null,'',url)
- build()
-}
+select.onchange=()=>navigate(select.value)
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy link',1600)}
  catch{prompt('Copy your Wrapped link',location.href)}
 }
-document.onkeydown=e=>{if(e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowRight'?1:-1)}
+document.onkeydown=e=>{if(!$("story").hidden&&e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowRight'?1:-1)}
 let x,y
 poster.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
 poster.ontouchend=e=>{const t=e.changedTouches[0],dx=x-t.clientX;if(Math.abs(dx)>Math.max(45,Math.abs(y-t.clientY)))step(Math.sign(dx))}
