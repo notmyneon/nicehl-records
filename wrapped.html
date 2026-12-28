@@ -194,6 +194,7 @@ function navigate(team){
  else if(team==='')url.searchParams.set('view','league')
  window.history.pushState(null,'',url)
  route()
+ if(team && enabled && (!started || failed))playTrack()
 }
 window.onpopstate=route
 $('league').onclick=()=>navigate('')
@@ -319,7 +320,7 @@ function step(n){
  if(!cards.length)return
  const target=Math.max(0,index+n)%cards.length
  if(target===index)return
- if(index===0&&n>0&&enabled&&!started)playTrack()
+ if(index===0&&n>0&&enabled&&(!started||failed))playTrack()
  index=target
  render(n)
 }
