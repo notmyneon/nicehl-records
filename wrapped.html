@@ -78,6 +78,8 @@ main.picking{width:min(940px,96vw);padding:22px 9px}
 #change{padding:9px 12px;font-size:13px}
 header select{max-width:46%;padding:10px}
 @media(max-width:680px){#clubs{grid-template-columns:repeat(2,1fr);gap:7px}#clubs button{padding:10px 5px;font-size:14px}#clubs img{width:50px;height:50px}header select{max-width:37%}header{gap:4px}}
+#music{display:block;margin:0 auto 12px;background:transparent;color:#ffe279;padding:8px 15px;font-size:14px}
+#music[aria-pressed=true]{background:#351d2c}
 </style>
 <main id="main">
 <header><a href="index.html">← Records</a><button id="change" hidden>All teams</button><select id="team" aria-label="Pick your franchise" disabled><option>League recap</option></select></header>
@@ -88,7 +90,9 @@ header select{max-width:46%;padding:10px}
 <button id="league">See the league recap →</button>
 </section>
 <div id="story"><section id="poster" aria-live="polite">Loading both seasons…</section>
-<footer><button id="back" disabled>← Back</button><button id="next" disabled>Start →</button><button id="copy" disabled>Copy link</button></footer></div>
+<footer><button id="back" disabled>← Back</button><button id="next" disabled>Start →</button><button id="copy" disabled>Copy link</button></footer>
+<audio id="track" src="assets/level-complete.mp3" preload="none" loop></audio>
+<button id="music" aria-pressed="false" title="Level Complete">♫ Music on start</button></div>
 <details><summary>What counts in Wrapped?</summary>
 Only completed regular-season periods entirely inside 2026 count. Weeks spanning New Year’s Day are excluded. Scores include matchup adjustments. Records show wins, losses and ties. Franchise names follow the Record Book. Maplewood and Pacifica have separate records. Rankings compare teams with the same number of matchups. Ties count as half a win. Streaks count consecutive matchups within each season. Where highlights tie, the earliest is shown.
 <br><br>Player totals use weekly fantasy points for players on the roster at export, including bench production. They can differ from starting-lineup scores. The scoring slide identifies the weeks available for each team.</details>
@@ -178,6 +182,7 @@ function route(){
  $('change').hidden=picking
  $('story').hidden=picking
  select.value=picking?'':team||''
+ if(picking)stopTrack()
  if(!picking)build()
  window.scrollTo(0,0)
 }
@@ -278,10 +283,43 @@ function render(direction=0){
  $('back').disabled=!index
  $('next').textContent=index===cards.length-1?'Replay ↻':index?'Next →':'Start →'
 }
+const track=$('track'),music=$('music')
+let enabled=true,started=false,failed=false
+track.volume=.35
+function musicLabel(){
+ music.setAttribute('aria-pressed',String(enabled&&!track.paused))
+ music.textContent=failed?'♫ Retry music':!enabled?'♫ Music off':started&&!track.paused?'♫ Music on':'♫ Music on start'
+}
+function playTrack(){
+ started=true
+ failed=false
+ track.play().catch(error=>{
+  if(error.name!=='AbortError'&&enabled&&started){failed=true;musicLabel()}
+ })
+ musicLabel()
+}
+function stopTrack(){
+ started=failed=false
+ track.pause()
+ if(track.currentTime)track.currentTime=0
+ musicLabel()
+}
+track.onplaying=track.onpause=musicLabel
+music.onclick=()=>{
+ if(!enabled||failed||(started&&track.paused)){
+  enabled=true
+  playTrack()
+ }else{
+  enabled=false
+  track.pause()
+  musicLabel()
+ }
+}
 function step(n){
  if(!cards.length)return
  const target=Math.max(0,index+n)%cards.length
  if(target===index)return
+ if(index===0&&n>0&&enabled&&!started)playTrack()
  index=target
  render(n)
 }
