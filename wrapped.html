@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Wrapped • NiceHL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 44%,#302032,#101016 68%);color:white;font:16px Arial,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(510px,96vw);padding:12px 5px}
+header,footer,.line,.identity,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:12px}a{color:inherit;text-decoration:none;font-size:14px;font-weight:bold}
+button,select{border:1px solid #ffffff42;border-radius:30px;font:700 15px Arial;padding:12px 16px;background:#22212b;color:white;cursor:pointer}
+select{max-width:70%;text-overflow:ellipsis}
+button:hover,select:hover{border-color:white}
+button:disabled{opacity:.38;cursor:default}
+#next{background:#fff5df;color:#14111c;flex:1}
+#poster{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;border-radius:24px;min-height:clamp(480px,73svh,680px);padding:22px 6%;background:var(--bg,#621839);touch-action:pan-y;box-shadow:0 18px 48px #0004}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:var(--ink);opacity:.88}
+#poster:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent);z-index:-1}
+.line,small,.tag{font-size:12px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase}
+#progress{display:flex;gap:4px;margin-bottom:16px}
+#progress i{height:4px;background:#ffffff42;flex:1;border-radius:10px}
+#progress i.on{background:var(--pop)}
+.identity{justify-content:start;font-weight:bold;line-height:1.2;margin-top:20px}
+img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:white;padding:3px}
+article{margin:28px 0}
+.tag{color:var(--pop);margin-bottom:10px}
+h1,h2,b{font-weight:1000;line-height:.97;letter-spacing:-.055em;margin:0}
+h1{font-size:clamp(40px,13vw,72px);font-style:italic;text-transform:uppercase}
+h2{font-size:clamp(32px,8vw,48px);margin-bottom:15px}
+b{display:block;font-size:clamp(46px,14vw,78px);color:var(--pop);margin:6px 0 14px;font-variant-numeric:tabular-nums}
+h1 b{font-size:clamp(94px,26vw,152px);margin:0}
+p{font-size:18px;line-height:1.38;font-weight:600;margin:14px 0 0}
+.row{border-top:1px solid #fff5;padding:10px 0;font-weight:700}
+.row span:first-child{overflow-wrap:anywhere}.row span:last-child{color:var(--pop);white-space:nowrap}
+small{letter-spacing:.8px;line-height:1.5;display:block}
+.note,details{font-size:14px;line-height:1.4;font-weight:400}
+footer{margin:12px 0}
+details{color:#cecad5}summary{cursor:pointer}
+@media(prefers-reduced-motion:no-preference){article{animation:rise .32s ease-out}@keyframes rise{from{opacity:.2;transform:translateY(14px)}}}
+@media(max-height:740px){#poster{min-height:430px;padding-block:16px}article{margin:18px 0}.identity{margin-top:10px}.row{padding:7px 0}}
+</style>
+<main>
+<header><a href="index.html">← Records</a><select id="team" aria-label="Pick your franchise" disabled><option>League recap</option></select></header>
+<section id="poster" aria-live="polite">Loading both seasons…</section>
+<footer><button id="back" disabled>← Back</button><button id="next" disabled>Start →</button><button id="copy" disabled>Copy link</button></footer>
+<details><summary>What counts in Wrapped?</summary>
+Only completed regular-season periods entirely inside 2026 count. Weeks spanning New Year’s Day are excluded. Scores include matchup adjustments. Records show wins, losses and ties. Franchise names follow the Record Book. Maplewood and Pacifica have separate records. Rankings compare teams with the same number of matchups. Ties count as half a win. Streaks count consecutive matchups within each season. Where highlights tie, the earliest is shown.
+<br><br>Player totals use weekly fantasy points for players on the roster at export, including bench production. They can differ from starting-lineup scores. The 2025–26 archive has no weekly player breakdown.</details>
+</main>
+<script>
+const $=id=>document.getElementById(id), poster=$('poster'), select=$('team')
+const fmt=n=>n.toLocaleString('en-CA',{maximumFractionDigits:2})
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const row=(a,b)=>'<div class="row"><span>'+esc(a)+'</span><span>'+esc(b)+'</span></div>'
+const number=n=>'<b>'+esc(n)+'</b>'
+const note=t=>'<p class="note">'+esc(t)+'</p>'
+const sum=(list,key)=>list.reduce((n,g)=>n+g[key],0)
+const best=(list,key)=>list.reduce((a,g)=>!a||key(g)>key(a)?g:a,null)
+const rec=gs=>[1,-1,0].map(x=>gs.filter(g=>Math.sign(g.diff)===x).length).join('–')
+const file=id=>'data/nicehl-'+id+'-regular-season.json'
+async function get(url){
+ const r=await fetch(url,{cache:'no-store'})
+ if(!r.ok)throw Error(url)
+ return r.json()
+}
+const palette=[['#681839','#ff4069','#ffe279'],['#17358b','#387cff','#bbffad'],['#004d48','#00ac91','#fff58d'],['#451e80','#9761ff','#ffccf0']]
+let index=0,cards=[],teams=[],games=[],weeks=[],logos={},scope=''
+function period(w){
+ const dates=w.dateRange.match(/[A-Z][a-z]{2} \d{1,2}, \d{4}/g)
+ if(dates?.length!==2)throw Error('Unknown date range')
+ if(!dates.every(d=>d.endsWith('2026'))||w.complete===false)return null
+ if(w.matchups.length!==8||!w.matchups.every(m=>[m.home,m.away].every(t=>Number.isFinite(t.score)))||!w.matchups.some(m=>m.home.score||m.away.score))return null
+ return {start:dates[0].split(',')[0],end:dates[1].split(',')[0],time:Date.parse(dates[1]+' UTC')}
+}
+async function init(){
+ const [history,old,latest,rich]=await Promise.all([get('data/franchises.json'),get(file('2025-26')),get(file('2026-27')).catch(()=>null),get('../nicehl-power-rankings/'+file('2026-27')).catch(()=>null)])
+ const byName=new Map()
+ for(const f of history.franchises)for(const a of [...f.aliases,{name:f.currentName}])byName.set(a.name,f.currentName)
+ const name=s=>byName.get(s)||s
+ const periods=new Map()
+ for(const season of [old,rich,latest].filter(Boolean)){
+  for(const t of season.teams)if(t.logoUrl)logos[name(t.name)]=t.logoUrl
+  for(const w of season.weeks){
+   const range=period(w)
+   if(!range)continue
+   const prev=periods.get(range.time)
+   periods.set(range.time,{...range,season:season.league.season,matches:w.matchups,players:w.players?.length?w.players:prev?.players||[],early:!!w.manuallyIncludedBeforeMidnight})
+  }
+ }
+ weeks=[...periods.values()].sort((a,b)=>a.time-b.time)
+ if(new Set(weeks.map(w=>w.season)).size!==2)throw Error('Missing season')
+ for(const w of weeks)for(const m of w.matches){
+  for(const [a,b] of [[m.home,m.away],[m.away,m.home]])games.push({team:name(a.name),opp:name(b.name),score:a.score,against:b.score,diff:a.score-b.score,date:w.end,season:w.season})
+ }
+ teams=[...new Set(games.map(g=>g.team))].sort().map(team=>{
+  const gs=games.filter(g=>g.team===team)
+  return {team,gs,total:sum(gs,'score'),rate:gs.reduce((v,g)=>v+(1+Math.sign(g.diff))/2,0)/gs.length}
+ })
+ select.replaceChildren(new Option('League recap',''),...teams.map(t=>new Option(t.team,t.team)))
+ select.value=new URLSearchParams(location.search).get('team')||''
+ if(select.selectedIndex<0)select.selectedIndex=0
+ select.disabled=$('next').disabled=$('copy').disabled=false
+ build()
+}
+function build(){
+ index=0
+ cards=[]
+ const team=select.value, chosen=teams.find(t=>t.team===team), gs=chosen?.gs||games
+ const add=(tag,title,html)=>cards.push({tag,title,html})
+ const covered=weeks.filter(w=>gs.some(g=>g.date===w.end))
+ const range=ws=>ws[0].start+' – '+ws.at(-1).end
+ scope=range(covered)+' • Regular season'
+ const count=team?gs.length:gs.length/2
+ const peers=teams.filter(t=>team?t.gs.length===gs.length:t.gs.length===covered.length)
+ const board=(items,key,value)=>[...items].sort((a,b)=>key(b)-key(a)).slice(0,5).map((t,i,arr)=>row((1+arr.filter(a=>key(a)>key(t)).length)+'. '+t.team,value(t))).join('')
+ add('Nice Hockey League','','<h1>'+number('2026')+'Wrapped</h1><p>'+count+' matchups. '+(team?'Your year on the ice.':teams.length+' franchises. Two seasons.')+'</p>'+ (covered.some(w=>w.early)?note('Includes the early '+covered.at(-1).end+' export. Scores may change.'):''))
+ if(team){
+  const rank=key=>1+peers.filter(t=>t[key]>chosen[key]).length
+  add('The record','Your record',number(rec(gs))+row('Win percentage',fmt(chosen.rate*100)+'%')+(peers.length>1?row('Record rank','#'+rank('rate')+' of '+peers.length):row('Matchups',count))+[...new Set(gs.map(g=>g.season))].map(s=>row(s+' season',rec(gs.filter(g=>g.season===s)))).join(''))
+  const diff=sum(gs,'diff')
+  add('The scoreboard','Points scored',number(fmt(chosen.total))+(peers.length>1?row('Scoring rank','#'+rank('total')+' of '+peers.length):'')+row('Per matchup',fmt(chosen.total/count))+row('Points against',fmt(sum(gs,'against')))+row('Differential',(diff>0?'+':'')+fmt(diff)))
+ }else{
+  add('League leaders','Best records',board(peers,t=>t.rate,t=>rec(t.gs))+note('Franchises with all '+covered.length+' matchups.'))
+  add('Points scored','Top scoring teams',board(peers,t=>t.total,t=>fmt(t.total))+note(fmt(sum(gs,'score'))+' total points across the league.'))
+ }
+ function highlight(tag,g,title){
+  if(!g)return
+  add(tag,title,number(g.score+'–'+g.against)+'<p>'+esc(g.team)+'<br>vs. '+esc(g.opp)+'</p>'+note('Week ending '+g.date+' • '+(g.diff===0?'Tie':(g.diff>0?'Won':'Lost')+' by '+fmt(Math.abs(g.diff)))))
+ }
+ highlight('Biggest win',best(gs.filter(g=>g.diff>0),g=>g.diff),'Runaway win')
+ if(team)highlight('Biggest loss',best(gs.filter(g=>g.diff<0),g=>-g.diff),'One to forget')
+ highlight('Peak scoring',best(gs,g=>g.score),'Highest score')
+ highlight('Closest matchup',best(gs,g=>-Math.abs(g.diff)),'Down to the wire')
+ let longest=[]
+ for(const t of chosen?[chosen]:teams){
+  let run=[]
+  for(const g of t.gs){
+   if(g.diff<=0||run.at(-1)?.season!==g.season)run=[]
+   if(g.diff>0)run.push(g)
+   if(run.length>longest.length)longest=[...run]
+  }
+ }
+ if(longest.length)add('Longest win streak','On a roll',number(longest.length+' W')+'<p>'+esc(longest[0].team)+'</p>'+note('Week endings • '+longest[0].date+' to '+longest.at(-1).date)+row('Combined margin','+'+fmt(sum(longest,'diff'))))
+ const fall=covered.filter(w=>w.season==='2026-27'&&w.players.length)
+ if(fall.length){
+  const players=new Map()
+  for(const w of fall)for(const p of w.players){
+   if((team&&team!==p.fantasyTeamName)||!Number.isFinite(p.fantasyPoints))continue
+   const id=p.playerId||p.name
+   players.set(id,{team:p.name,total:(players.get(id)?.total||0)+p.fantasyPoints})
+  }
+  if(players.size)add(range(fall)+' • Fantasy points','Fall scoring leaders',board([...players.values()],p=>p.total,p=>fmt(p.total))+note('Roster at export • Includes bench points. Weekly player data starts in September.'))
+ }
+ const peak=best(gs,g=>g.score)
+ add('2026 • NiceHL','Year in review',row(team?'Record':'Matchups',team?rec(gs):count)+row('Points scored',fmt(sum(gs,'score')))+row('Highest score',peak.score)+row('Longest streak',longest.length+' wins')+note('Copy a link to this recap or pick another franchise above.'))
+ render()
+}
+function render(){
+ const c=cards[index], [bg,ink,pop]=palette[index%4]
+ poster.style.cssText='--bg:'+bg+';--ink:'+ink+';--pop:'+pop
+ const logo=logos[select.value]||'assets/nicehl-logo.png'
+ const rings=Array.from({length:22},(_,j)=>'<ellipse cx="502" cy="350" rx="'+(100+j*9)+'" ry="'+(195+j*14)+'" transform="rotate('+(index%2?32:-32)+' 502 350)"/>').join('')
+ poster.innerHTML='<svg viewBox="0 0 500 680" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">'+rings+'</svg><div><div id="progress">'+cards.map((_,i)=>'<i class="'+(i<=index?'on':'')+'"></i>').join('')+'</div><div class="line">NiceHL / Wrapped <span>'+String(index+1).padStart(2,'0')+' / '+cards.length+'</span></div><div class="identity"><img alt="" src="'+esc(logo)+'">'+esc(select.value||'League recap')+'</div></div><article><div class="tag">'+esc(c.tag)+'</div>'+(c.title?'<h2>'+esc(c.title)+'</h2>':'')+c.html+'</article><small>'+scope+'</small>'
+ poster.querySelector('img').onerror=e=>e.target.hidden=true
+ $('back').disabled=!index
+ $('next').textContent=index===cards.length-1?'Replay ↻':index?'Next →':'Start →'
+}
+function step(n){if(cards.length){index=Math.max(0,index+n)%cards.length;render()}}
+$('next').onclick=()=>step(1)
+$('back').onclick=()=>step(-1)
+select.onchange=()=>{
+ const url=new URL(location.href)
+ if(select.value)url.searchParams.set('team',select.value)
+ else url.searchParams.delete('team')
+ history.replaceState(null,'',url)
+ build()
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy link',1600)}
+ catch{prompt('Copy your Wrapped link',location.href)}
+}
+document.onkeydown=e=>{if(e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowRight'?1:-1)}
+let x,y
+poster.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
+poster.ontouchend=e=>{const t=e.changedTouches[0],dx=x-t.clientX;if(Math.abs(dx)>Math.max(45,Math.abs(y-t.clientY)))step(Math.sign(dx))}
+init().catch(err=>{console.error(err);poster.textContent='Could not load both seasons. Refresh to retry.'})
+</script>
+</html>
