@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "method": {
     "name": "Schedule-adjusted seven-day equivalent",
     "description": "Each fantasy score is multiplied by the season's median NHL game count among exact seven-day NiceHL scoring periods, then divided by the actual number of NHL regular-season games played during that scoring period.",
@@ -4572,9 +4572,9 @@
       }
     },
     "2026-27": {
-      "normalSevenDayGames": 49,
-      "exactSevenDayPeriodCount": 11,
-      "minimumExactSevenDayGames": 47,
+      "normalSevenDayGames": 48.5,
+      "exactSevenDayPeriodCount": 12,
+      "minimumExactSevenDayGames": 34,
       "maximumExactSevenDayGames": 54,
       "periods": {
         "1": {
@@ -4595,8 +4595,8 @@
             "2026-10-04": 5
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 1.25641026
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 1.24358974
         },
         "2": {
           "period": 2,
@@ -4617,8 +4617,8 @@
             "2026-10-11": 3
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 1.04255319
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 1.03191489
         },
         "3": {
           "period": 3,
@@ -4639,8 +4639,8 @@
             "2026-10-18": 2
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 0.98
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 0.97
         },
         "4": {
           "period": 4,
@@ -4661,8 +4661,8 @@
             "2026-10-25": 5
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 1.02083333
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 1.01041667
         },
         "5": {
           "period": 5,
@@ -4683,8 +4683,8 @@
             "2026-11-01": 5
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 1.04255319
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 1.03191489
         },
         "6": {
           "period": 6,
@@ -4705,8 +4705,8 @@
             "2026-11-08": 6
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 0.96078431
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 0.95098039
         },
         "7": {
           "period": 7,
@@ -4727,8 +4727,8 @@
             "2026-11-15": 5
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 1.02083333
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 1.01041667
         },
         "8": {
           "period": 8,
@@ -4751,8 +4751,8 @@
           "inactiveDates": [
             "2026-11-20"
           ],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 1.04255319
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 1.03191489
         },
         "9": {
           "period": 9,
@@ -4775,8 +4775,8 @@
           "inactiveDates": [
             "2026-11-26"
           ],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 0.94230769
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 0.93269231
         },
         "10": {
           "period": 10,
@@ -4797,8 +4797,8 @@
             "2026-12-06": 6
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 0.94230769
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 0.93269231
         },
         "11": {
           "period": 11,
@@ -4819,8 +4819,8 @@
             "2026-12-13": 4
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 1.0
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 0.98979592
         },
         "12": {
           "period": 12,
@@ -4841,8 +4841,34 @@
             "2026-12-20": 9
           },
           "inactiveDates": [],
-          "normalSevenDayGames": 49,
-          "adjustmentFactor": 0.90740741
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 0.89814815
+        },
+        "13": {
+          "period": 13,
+          "dateRange": "(Mon Dec 21, 2026 - Sun Dec 27, 2026)",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-27",
+          "calendarDays": 7,
+          "activeNhlDays": 4,
+          "inactiveNhlDays": 3,
+          "nhlGames": 34,
+          "dailyGameCounts": {
+            "2026-12-21": 5,
+            "2026-12-22": 11,
+            "2026-12-23": 0,
+            "2026-12-24": 0,
+            "2026-12-25": 0,
+            "2026-12-26": 11,
+            "2026-12-27": 7
+          },
+          "inactiveDates": [
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-25"
+          ],
+          "normalSevenDayGames": 48.5,
+          "adjustmentFactor": 1.42647059
         }
       }
     }
